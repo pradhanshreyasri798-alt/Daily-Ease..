@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steady — Sustainable Habit &amp; Wellness Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth View -->
+    <main id="auth-view" class="auth-shell">
+      <section class="auth-hero">
+        <span class="badge">Evidence-Informed Wellness</span>
+        <h1>Build a sustainable daily routine without the overwhelm.</h1>
+        <p class="hero-copy">
+          Start with your real schedule, constraints, and main friction point. Get 3 small,
+          practical habit adjustments, a gentle weekly rhythm, and one simple 7-day cue to track.
+        </p>
+        <ul class="hero-points">
+          <li><strong>3 tailored micro-habits</strong> sized to your actual weekday &amp; weekend time</li>
+          <li><strong>7-day check-in &amp; metric log</strong> to spot patterns without perfectionism</li>
+          <li><strong>Personal account storage</strong> so your routine and progress stay saved</li>
+        </ul>
+        <p class="disclaimer-note">
+          General wellness guidance is practical and non-prescriptive, and is not a substitute for
+          personalized medical care.
+        </p>
+      </section>
+
+      <section class="auth-card" aria-label="Account authentication">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">
+            Sign In
+          </button>
+          <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">
+            Create Account
+          </button>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input id="remember-me" type="checkbox" checked />
+            <span>Keep me signed in on this device</span>
+          </label>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary full-width">Sign In</button>
+          <button type="button" id="demo-login-btn" class="btn btn-secondary full-width">
+            Try Demo Account (demo@wellness.local)
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label for="reg-name">Name</label>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Alex" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <div class="password-wrap">
+              <input id="reg-password" type="password" autocomplete="new-password" placeholder="Create a password" minlength="6" required />
+              <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <p id="register-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary full-width">Create Account</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Authenticated Workspace -->
+    <div id="dashboard-view" class="dashboard-shell" hidden>
+      <div id="med-alert-banner" class="med-alert-banner" role="status" aria-live="polite" hidden></div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <div>
+            <strong>Steady</strong>
+            <span class="brand-sub">Sustainable Habit Guide</span>
+          </div>
+        </div>
+        <div class="user-menu">
+          <div class="user-pill">
+            <span id="user-avatar" class="avatar">A</span>
+            <div class="user-meta">
+              <span id="user-display-name" class="user-name">User</span>
+              <span id="user-display-email" class="user-email">user@example.com</span>
+            </div>
+          </div>
+          <button type="button" id="open-guide-btn" class="btn btn-ghost">Routine Setup</button>
+          <button type="button" id="logout-btn" class="btn btn-outline">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <!-- Context & Wellness Guide Builder -->
+        <section id="guide-panel" class="card guide-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">Step 1 · Your Context</span>
+              <h2>Wellness &amp; Habit Guide</h2>
+            </div>
+            <button type="button" id="toggle-context-btn" class="btn btn-ghost btn-sm">Hide Form</button>
+          </div>
+
+          <form id="context-form" class="context-form">
+            <div class="field-grid">
+              <div class="field">
+                <label for="ctx-focus">Primary Focus</label>
+                <select id="ctx-focus">
+                  <option value="steady_energy">Steady Energy</option>
+                  <option value="stress_recovery">Stress Recovery</option>
+                  <option value="better_sleep">Better Sleep</option>
+                  <option value="balanced_nutrition">Balanced Nutrition</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ctx-time">Realistic Time Commitment</label>
+                <input id="ctx-time" type="text" placeholder="e.g., 15–20 min weekdays, 45 min weekends" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ctx-routine">Current Routine &amp; Schedule</label>
+              <input id="ctx-routine" type="text" placeholder="e.g., Desk job 9 AM–6 PM, busy evenings" required />
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="ctx-constraints">Preferences &amp; Constraints</label>
+                <input id="ctx-constraints" type="text" placeholder="e.g., Vegetarian meals, home-friendly, no gym" required />
+              </div>
+              <div class="field">
+                <label for="ctx-friction">Main Friction Point Right Now</label>
+                <input id="ctx-friction" type="text" placeholder="e.g., Afternoon energy slumps, late wind-down" required />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Generate 3 Tailored Habits</button>
+              <span id="plan-saved-msg" class="saved-msg" hidden>Plan updated</span>
+            </div>
+          </form>
+
+          <div id="guide-summary" class="guide-output">
+            <div class="summary-banner">
+              <span class="eyebrow">Recommended 7-Day Metric / Cue</span>
+              <p id="metric-title" class="metric-title"></p>
+              <p id="metric-desc" class="metric-desc"></p>
+            </div>
+
+            <div class="weekly-outline-box">
+              <h3>Non-Overwhelming Weekly Outline</h3>
+              <div id="weekly-outline" class="weekly-outline"></div>
+            </div>
+          </div>
+
+          <p class="disclaimer-box">
+            <strong>Note:</strong> This guide offers practical, non-prescriptive wellness ideas tailored
+            to your routine and is not a substitute for personalized medical care.
+          </p>
+        </section>
+
+        <!-- Daily & 7-Day Habit Tracker -->
+        <section class="tracker-column">
+          <section class="card stats-row" aria-label="Weekly summary">
+            <div class="stat-item">
+              <span class="stat-label">Today's Check-Ins</span>
+              <strong id="stat-today" class="stat-value">0 / 3</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">7-Day Consistency</span>
+              <strong id="stat-weekly" class="stat-value">0%</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Avg 7-Day Cue Score</span>
+              <strong id="stat-metric" class="stat-value">—</strong>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Step 2 · Daily Action</span>
+                <h2>Today's 3+ Habits</h2>
+              </div>
+              <span id="today-date-label" class="date-pill"></span>
+            </div>
+
+            <ul id="today-habits-list" class="habit-list"></ul>
+
+            <form id="add-habit-form" class="add-habit-form">
+              <input id="new-habit-title" type="text" placeholder="Add a small custom habit (e.g., 5-min stretch after lunch)" maxlength="90" required />
+              <input id="new-habit-cue" type="text" placeholder="Cue (e.g., After closing laptop)" maxlength="60" />
+              <button type="submit" class="btn btn-secondary">Add</button>
+            </form>
+          </section>
+
+          <section class="card" aria-label="Medicine reminders">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Daily Schedule · Medications</span>
+                <h2>Medicine Reminders</h2>
+              </div>
+              <button type="button" id="enable-notif-btn" class="btn btn-secondary btn-sm">
+                Enable Alerts
+              </button>
+            </div>
+
+            <p id="notif-status-text" class="muted med-status-note">
+              In-app reminders are active while this page is open. Enable browser notifications for desktop/mobile alerts.
+            </p>
+
+            <ul id="med-list" class="habit-list"></ul>
+
+            <form id="add-med-form" class="add-med-form">
+              <input id="med-name" type="text" placeholder="Medicine name (e.g., Vitamin D3)" maxlength="70" required />
+              <input id="med-dosage" type="text" placeholder="Dose (e.g., 1 tablet)" maxlength="40" />
+              <input id="med-time" type="time" aria-label="Reminder time" required />
+              <input id="med-note" type="text" placeholder="Note (e.g., With breakfast)" maxlength="60" />
+              <button type="submit" class="btn btn-primary">Add Reminder</button>
+            </form>
+            <p class="muted med-disclaimer">
+              Always follow the dosage and timing prescribed by your doctor or pharmacist.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Step 3 · 7-Day Progress</span>
+                <h2>7-Day Habit &amp; Cue Log</h2>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="week-table" aria-label="7-day habit tracker">
+                <thead id="week-table-head"></thead>
+                <tbody id="week-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="metric-log-box">
+              <div class="metric-log-head">
+                <strong id="metric-log-prompt">Today's Cue Check-In (1 = low, 5 = steady)</strong>
+                <span id="metric-log-status" class="muted"></span>
+              </div>
+              <div id="metric-rating-buttons" class="rating-row" role="group" aria-label="Daily 7-day metric score"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
